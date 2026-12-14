@@ -112,7 +112,7 @@ button,select,input{font:inherit}
 .frow{margin-top:22px}
 .frow>p{font-family:Anton,sans-serif;font-size:18px;letter-spacing:.04em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .frow>p i{display:inline-block;width:14px;height:14px;border:2px solid var(--k);border-radius:3px}
-.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.fgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .fcard{all:unset;cursor:pointer;display:block;background:#FFF;border:3px solid var(--k);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--k);transition:transform .15s,box-shadow .15s}
 .fcard:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--k)}
 .fcard:focus-visible{outline:3px solid var(--b);outline-offset:4px}
@@ -158,7 +158,7 @@ dialog.lb::backdrop{background:rgba(34,42,35,.78)}
 <p>One straight Saigon street, shophouse awnings on both sides and the city skyline rising out of a vinyl record. Pick up the folded guide at either gate, or take everything with you now.</p>
 <div class="dl">
 <a href="files/GocPho-Poster.pdf" data-dl="GocPho-Poster.pdf">Festival poster · 11×17 in <span>PDF</span></a>
-<a href="files/GocPho-Festival-Guide-Brochure.pdf" data-dl="GocPho-Festival-Guide-Brochure.pdf">Festival guide · tri-fold brochure <span>PDF</span></a>
+<a href="files/GocPho-Festival-Guide-Brochure.pdf" data-dl="GocPho-Festival-Guide-Brochure.pdf">Festival guide · four-panel accordion brochure <span>PDF</span></a>
 <a href="files/GocPho-Festival-Map.pdf" data-dl="GocPho-Festival-Map.pdf">Festival map · NRG Park <span>PDF</span></a>
 <a href="files/GocPho-Stadium-Map.pdf" data-dl="GocPho-Stadium-Map.pdf">Stadium map · seating <span>PDF</span></a>
 </div>
@@ -166,8 +166,8 @@ dialog.lb::backdrop{background:rgba(34,42,35,.78)}
 </div>
 </div>
 <div class="bro">
-<figure><img src="img/brochure-outside.webp" alt="Outside of the tri-fold festival guide: getting here, beyond the music, the festival story and the cover" loading="lazy"><figcaption>Outside · getting here, zones, the story</figcaption></figure>
-<figure><img src="img/brochure-inside.webp" alt="Inside of the tri-fold festival guide: Saturday and Sunday set times, the festival map and the stadium seat map" loading="lazy"><figcaption>Inside · set times, festival map, seat map</figcaption></figure>
+<figure><img src="img/brochure-outside.webp" alt="Outside of the four-panel accordion festival guide: getting here, beyond the music, the festival story and the cover" loading="lazy"><figcaption>Outside · getting here, zones, the story</figcaption></figure>
+<figure><img src="img/brochure-inside.webp" alt="Inside of the four-panel accordion festival guide: Saturday and Sunday set times, the festival map and the stadium seat map" loading="lazy"><figcaption>Inside · set times, festival map, seat map</figcaption></figure>
 </div>
 </div></section>
 
@@ -916,8 +916,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=n=>'$'+n.toLocaleString('en-US');
 
 const DAYS=[
- {id:'d1',name:'Street Beat',vn:'Phố bật nhịp',date:'Saturday, April 10',bg:'#E84432',sets:[['17:00','The Flob','','the-flob'],['18:00','Bạn Có Tài Mà','','bancotaima'],['19:00','Obito','','obito'],['20:00','Low G','','lowg'],['21:10','MCK','Headliner','mck']]},
- {id:'d2',name:'Alley Lights',vn:'Hẻm lên đèn',date:'Sunday, April 11',bg:'#214E9A',sets:[['17:00','Thắng','','thang'],['18:00','Chillies','','chillies'],['19:00','Wren Evans','','wren-evans'],['20:00','HIEUTHUHAI','','hieuthuhai'],['21:10','Keshi','Special guest · until 21:30','keshi']]}];
+ {id:'d1',name:'Street Beat',vn:'Phố bật nhịp',date:'Saturday, April 10',bg:'#E84432',sets:[['17:00','The Flob','','the-flob'],['17:50','Bạn Có Tài Mà','','bancotaima'],['18:40','Obito','','obito'],['19:30','tlinh','','tlinh'],['20:20','Low G','','lowg'],['21:10','MCK','Headliner','mck']]},
+ {id:'d2',name:'Alley Lights',vn:'Hẻm lên đèn',date:'Sunday, April 11',bg:'#214E9A',sets:[['17:00','Thắng','','thang'],['17:50','Chillies','','chillies'],['18:40','VSTRA','','vstra'],['19:30','Wren Evans','','wren-evans'],['20:20','HIEUTHUHAI','','hieuthuhai'],['21:10','Keshi','Special guest · until 21:30','keshi']]}];
 $('#days').innerHTML=DAYS.map(d=>`<article class="day"><header style="background:${d.bg}"><div><p>${d.date}</p><h3>${d.name}</h3></div><p>${d.vn}</p></header>
 <div class="slot"><time>15:00</time><div><b>Doors &amp; zones open</b><small>Café, Night Market, Food Alley, Merch Market</small></div></div>
 ${d.sets.map(s=>`<div class="slot${s[2]?' head':''}"><time>${s[0]}</time><div><b>${s[1]}</b>${s[2]?`<small>${s[2]}</small>`:''}</div></div>`).join('')}</article>`).join('');

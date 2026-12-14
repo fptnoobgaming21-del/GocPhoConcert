@@ -8,9 +8,9 @@ Ticket and festival website for **Góc Phố**, a student identity concept by Ki
 
 ## What's on the site
 
-- **Hero**: the festival poster plus a scrolling strip of all 10 artist frames
+- **Hero**: the festival poster plus a scrolling strip of all 12 artist frames
 - **Lineup**: Saturday *Street Beat* and Sunday *Alley Lights* set times, with the "Meet the street" artist frames and a full-size viewer
-- **Poster & festival guide**: poster and tri-fold brochure mockups, with PDF downloads (poster, brochure, festival map, stadium map)
+- **Poster & festival guide**: poster and four-panel accordion brochure mockups, with PDF downloads (poster, brochure, tickets, festival map, stadium map)
 - **Tickets**: interactive NRG Stadium seat map with five tiers (Vỉa Hè, Hẻm, Ghế Nhựa, Ban Công, Sân Thượng), one-day or 2-day pass, up to 4 tickets per order
 - **Ticket pop-up**: after checkout the designed SAT/SUN tickets pop up with the buyer's name, section and ticket number; tap to flip for the set times
 - **Festival**: wayfinding map of NRG Park with clickable zones
