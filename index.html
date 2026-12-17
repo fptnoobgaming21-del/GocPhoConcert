@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Góc Phố Tickets</title>
-<meta name="claude:search" content="Ticket-selling website for Góc Phố, a Saigon street culture and music festival concept at NRG Stadium in Houston. Visitors see the two-day lineup, pick a numbered section on a clickable NRG Stadium section map, find zones on a festival map of walks and gates, add tickets and festival merch to a cart and go through a demo checkout. Styled like Saigon street signs in red, yellow, blue and cream.">
+<meta name="claude:search" content="Ticket-selling website for Góc Phố, a Saigon street culture and music festival concept at NRG Stadium in Houston. Visitors see the two-day lineup, pick a numbered section on a clickable NRG Stadium section map, find zones on a festival map of walks and gates, meet each artist with a live video, preview the three LED stage looks, add tickets and festival merch to a cart and go through a demo checkout. Styled like Saigon street signs in red, yellow, blue and cream.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: loud, warm street-festival poster, but a ticket shop that stays clear and calm at checkout.
@@ -47,7 +47,7 @@ button,select,input{font:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a href="#home" aria-label="Góc Phố home"><img class="logo" src="img/horizontal-inner.png" alt="Góc Phố"></a>
-<nav aria-label="Main"><a href="#lineup">Lineup</a><a href="#poster">Poster &amp; guide</a><a href="#tickets">Tickets</a><a href="#festival">Festival</a><a href="#merch">Merch</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Main"><a href="#lineup">Lineup</a><a href="#stage">Stage</a><a href="#poster">Poster &amp; guide</a><a href="#tickets">Tickets</a><a href="#festival">Festival</a><a href="#merch">Merch</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
 <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cartCount">0</b></button>
 </div></header>
 
@@ -126,6 +126,37 @@ dialog.lb::backdrop{background:rgba(34,42,35,.78)}
 .lb .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:3px solid var(--k)}
 .lb .bar b{font-family:Anton,sans-serif;font-weight:400;font-size:20px}
 .lb button{min-width:44px;min-height:44px;border:3px solid var(--k);border-radius:10px;background:var(--y);font:700 18px/1 system-ui;cursor:pointer}
+
+/* artist profile pop-up */
+dialog.lb{max-width:min(94vw,1060px);max-height:92vh;overflow:auto}
+.lbx{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0}
+.lbx{align-items:start;background:#FFE8B8}
+.lbx>img{width:100%;height:auto;max-height:none;object-fit:contain;position:sticky;top:0;border-right:3px solid var(--k);border-bottom:3px solid var(--k)}
+.lbinfo{background:var(--c);align-self:stretch}
+.lbinfo{padding:22px 24px 18px}
+.lbmeta{margin:0 0 6px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.lbinfo h3{font-size:clamp(34px,4.6vw,52px)}
+.lbtag{margin:6px 0 14px;font-size:18px;font-weight:700}
+.lbfacts{display:grid;gap:10px;margin:0 0 16px}
+.lbfacts div{border:3px solid var(--k);border-radius:12px;padding:10px 14px;background:#FFF}
+.lbfacts dt{font-family:Anton,sans-serif;font-size:17px;letter-spacing:.04em;margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.lbfacts dt i{width:12px;height:12px;border:2px solid var(--k);border-radius:3px;display:inline-block}
+.lbfacts dd{margin:0;font-size:16px;line-height:1.45}
+.lbfacts .fun{background:var(--y)}
+.lbvid h4{font-family:Anton,sans-serif;font-weight:400;font-size:20px;margin:0 0 8px}
+.vf{position:relative;aspect-ratio:16/9;border:3px solid var(--k);border-radius:12px;overflow:hidden;background:var(--k)}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vf button.play{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
+.vf button.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+.vf button.play span{position:relative;display:flex;align-items:center;gap:10px;padding:12px 20px;border:3px solid var(--k);border-radius:12px;background:var(--r);color:var(--c);font-family:Anton,sans-serif;font-size:22px;box-shadow:5px 5px 0 var(--k)}
+.vf button.play:hover span{background:var(--y);color:var(--k)}
+.vf button.play:focus-visible span{outline:3px solid var(--y);outline-offset:4px}
+.lbvid p{margin:8px 0 0;font-size:14px}
+dialog.lb .bar{position:sticky;bottom:0;background:var(--c);z-index:2}
+.lbvid p a{color:var(--b);font-weight:700}
+.slotbtn{all:unset;cursor:pointer;font-weight:700;font-size:22px;border-bottom:2px dotted currentColor}
+.slotbtn:hover{color:var(--r)}.slotbtn:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media(max-width:820px){.lbx{grid-template-columns:1fr}.lbx>img{position:static;max-height:46vh;object-fit:cover;border-right:0;border-bottom:3px solid var(--k);object-position:top}.lbinfo{padding:18px 16px}}
 @media(max-width:1000px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.fgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 14px}.fcard{flex:0 0 62%;scroll-snap-align:start}}
 </style>
@@ -133,10 +164,51 @@ dialog.lb::backdrop{background:rgba(34,42,35,.78)}
 <h2>Two nights on one street corner</h2>
 <p style="max-width:62ch">Saturday is loud and fast, Sunday winds down under the lamps. Doors open at 15:00 both days so you have time for the café, the market and dinner before the first set.</p>
 <div class="days" id="days"></div>
-<div class="frames"><h3>Meet the street</h3><p style="max-width:62ch">One frame for every act, all on the same Saigon street. Tap a frame to see it full size.</p><div id="frows"></div></div>
-<dialog class="lb" id="lb" aria-label="Artist frame"><img id="lbImg" alt=""><div class="bar"><button id="lbPrev" aria-label="Previous artist">←</button><b id="lbCap"></b><button id="lbNext" aria-label="Next artist">→</button><button id="lbX" aria-label="Close">×</button></div></dialog>
+<div class="frames"><h3>Meet the street</h3><p style="max-width:62ch">One frame for every act, all on the same Saigon street. Tap a frame (or a name in the lineup) to meet the artist and watch them live.</p><div id="frows"></div></div>
+<dialog class="lb" id="lb" aria-labelledby="lbName"><div class="lbx"><img id="lbImg" alt=""><div class="lbinfo">
+<p class="lbmeta" id="lbMeta"></p><h3 id="lbName"></h3><p class="lbtag" id="lbTag"></p>
+<dl class="lbfacts"><div><dt><i style="background:var(--r)"></i>Vibe</dt><dd id="lbVibe"></dd></div><div><dt><i style="background:var(--b)"></i>Off stage</dt><dd id="lbOff"></dd></div><div class="fun"><dt><i style="background:var(--c)"></i>Fun fact</dt><dd id="lbFun"></dd></div></dl>
+<div class="lbvid"><h4>See them live</h4><div class="vf" id="lbVid"></div><p id="lbVidCap"></p></div>
+</div></div><div class="bar"><button id="lbPrev" aria-label="Previous artist">←</button><b id="lbCap"></b><button id="lbNext" aria-label="Next artist">→</button><button id="lbX" aria-label="Close">×</button></div></dialog>
 </div></section>
 
+<style>
+#stage{background:var(--k);color:var(--c)}
+#stage h2 .sign{background:var(--y);color:var(--k);box-shadow:5px 5px 0 var(--r)}
+#stage>.wrap>p{max-width:64ch}
+.ltabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+.ltabs button{min-height:48px;padding:8px 18px;border:3px solid var(--c);border-radius:10px;background:transparent;color:var(--c);font-family:Anton,sans-serif;font-size:19px;letter-spacing:.03em;cursor:pointer}
+.ltabs button[aria-selected=true]{background:var(--y);color:var(--k);border-color:var(--y);box-shadow:4px 4px 0 var(--r)}
+.ltabs button:hover{border-color:var(--y)}
+.lview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.lstage{position:relative;border:4px solid var(--c);border-radius:16px;overflow:hidden;background:#000;aspect-ratio:800/476}
+.lstage video{width:100%;height:100%;display:block;object-fit:cover}
+.lpause{position:absolute;right:12px;bottom:12px;min-height:40px;padding:6px 14px;border:3px solid var(--k);border-radius:10px;background:var(--c);color:var(--k);font-weight:700;cursor:pointer}
+.ltext h3{font-size:clamp(28px,3.4vw,40px);color:var(--y)}
+.ltext p{margin:10px 0 0}
+.lmap{margin-top:20px}
+.lmap>b{font-family:Anton,sans-serif;font-weight:400;font-size:18px;letter-spacing:.04em}
+.lrow{display:grid;grid-template-columns:24fr 160fr 24fr;gap:6px;margin-top:10px;align-items:stretch}
+.lrow figure{margin:0}
+.lrow video{width:100%;display:block;border:2px solid var(--c);border-radius:6px;background:#000}
+.lrow .side video{aspect-ratio:240/720;object-fit:cover}
+.lrow .main video{aspect-ratio:1600/720;object-fit:cover}
+.lrow figcaption{font-size:12px;opacity:.8;margin-top:4px}
+.lmap[hidden]{display:none}
+@media(max-width:900px){.lview{grid-template-columns:1fr}}
+</style>
+<section class="band" id="stage" aria-labelledby="stageH"><div class="wrap">
+<h2 id="stageH"><span class="sign">The stage lights up</span></h2>
+<p>The Main Stage is one big LED street corner: a wide centre screen, two tall side panels and columns of bulb lights. Through the night it switches between three looks, all drawn in the festival colours.</p>
+<div class="ltabs" role="tablist" aria-label="LED stage looks" id="ltabs"></div>
+<div class="lview"><div class="lstage"><video id="lStageV" muted loop playsinline preload="none"></video><button class="lpause" id="lPause" type="button">Pause</button></div>
+<div class="ltext" id="lText" role="tabpanel" aria-live="polite"><h3 id="lTitle"></h3><p id="lDesc"></p>
+<div class="lmap" id="lMap"><b>What plays on each screen</b><div class="lrow">
+<figure class="side"><video id="lL" muted loop playsinline preload="none"></video><figcaption>Left</figcaption></figure>
+<figure class="main"><video id="lM" muted loop playsinline preload="none"></video><figcaption>Centre screen · 1600 × 720</figcaption></figure>
+<figure class="side"><video id="lR" muted loop playsinline preload="none"></video><figcaption>Right</figcaption></figure></div></div>
+</div></div>
+</div></section>
 <style>
 #poster{background:var(--r)}
 .pst{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -920,20 +992,56 @@ const DAYS=[
  {id:'d2',name:'Alley Lights',vn:'Hẻm lên đèn',date:'Sunday, April 11',bg:'#214E9A',sets:[['17:00','Thắng','','thang'],['17:50','Chillies','','chillies'],['18:40','VSTRA','','vstra'],['19:30','Wren Evans','','wren-evans'],['20:20','HIEUTHUHAI','','hieuthuhai'],['21:10','Keshi','Special guest · until 21:30','keshi']]}];
 $('#days').innerHTML=DAYS.map(d=>`<article class="day"><header style="background:${d.bg}"><div><p>${d.date}</p><h3>${d.name}</h3></div><p>${d.vn}</p></header>
 <div class="slot"><time>15:00</time><div><b>Doors &amp; zones open</b><small>Café, Night Market, Food Alley, Merch Market</small></div></div>
-${d.sets.map(s=>`<div class="slot${s[2]?' head':''}"><time>${s[0]}</time><div><b>${s[1]}</b>${s[2]?`<small>${s[2]}</small>`:''}</div></div>`).join('')}</article>`).join('');
+${d.sets.map(s=>`<div class="slot${s[2]?' head':''}"><time>${s[0]}</time><div><button class="slotbtn" type="button" data-n="${esc(s[1])}" aria-label="Meet ${esc(s[1])}: profile and live video">${s[1]}</button>${s[2]?`<small>${s[2]}</small>`:''}</div></div>`).join('')}</article>`).join('');
 
 /* artist frames + lightbox */
-const ALL=DAYS.flatMap(d=>d.sets.map(s=>({t:s[0],n:s[1],h:!!s[2],img:'img/artists/'+s[3]+'.webp',day:d.name})));
+const PROF={"the-flob": {"tag": "Saigon school band turned folk-metal storytellers", "vibe": "In their own words: cheeky, witty, a bit reckless, and completely serious about the music. They throw metal and rock together with đàn tranh, đàn bầu and Vietnamese folk tales.", "off": "It started as a high-school band at Trưng Vương, after two of them won the school talent show. The band's whole philosophy is one word, CHƠI (play): if they can't play something yet, they learn it until they can.", "fun": "They won a contest before they even had a name, so the organisers just called them 'Mai Lan Cúc Trúc' (apricot, orchid, chrysanthemum, bamboo) to get them on stage for the prize.", "vid": "Cx1o2MjusXM", "vt": "ĐẠI KHẢI HOÀN, live on the Đại Khải Hoàn Tour 2025", "vc": "The Flob"}, "bancotaima": {"tag": "A youth music crew and YouTube collective since 2017", "vibe": "Friends first, and all about being young: the channel's tagline is literally 'BCTM4YOUNG', and the crew anthem is 'Sống Cho Hết Đời Thanh Xuân' (live your youth all the way).", "off": "Their live shows run under the hashtag #chuyenxethanhxuan (the youth bus ride), putting the crew's rappers and singers on one stage together.", "fun": "The name means 'You've got talent, though!', and more than a million people subscribe to their channel to see who.", "vid": "BeurKqn5zQk", "vt": "SỐNG CHO HẾT ĐỜI THANH XUÂN, live", "vc": "Bạn Có Tài Mà"}, "obito": {"tag": "Mekong Delta rapper with a melodic heart", "vibe": "At 17 he was known for diss tracks and a 'scared of nobody' attitude. Today he is one of the most grown-up storytellers in Vietnamese rap, and a member of OTĐ, the Mekong Delta crew, and Ocean M.O.B.", "off": "Born Lý Quốc Phong in 2001. His debut album 'Đánh Đổi' (2023) tells one long coming-of-age story about leaving home to chase music.", "fun": "His very first upload went out under the name 'Tobiez'. A month later he switched to Obito, and 'Simple Love' hit #1 on YouTube Vietnam trending in under a day, with a silver play button three days later.", "vid": "EYSegIgigd4", "vt": "ĐÁNH ĐỔI (ft. MCK), live at Những Thành Phố Mơ Màng", "vc": "Obito Official"}, "tlinh": {"tag": "The dancer who became the princess of features", "vibe": "Playful, bold and a total chameleon: rapper, singer, songwriter and dancer. Fans call her 'công chúa đi feat', the princess of collabs.", "off": "Before music she danced with Last Fire Crew, the same crew as Low G. Rap Việt season 1 in 2020 was her leap into music.", "fun": "Her album 'Ái' (2023) landed on NME's list of the 25 best Asian albums of the year, and 'Nếu Lúc Đó' became her first solo #1 on Billboard Vietnam.", "vid": "T6bZ-BU9wI4", "vt": "'ái' album, full performance live from GENfest 2023", "vc": "tlinh"}, "low-g": {"tag": "Hanoi's smooth-voiced 'Chủ tọa'", "vibe": "Low-key in life, extra in the booth: a deep, warm voice, wordplay in every line and plenty of Hanoi in the lyrics.", "off": "He started hip-hop dance at 12 and won tutting and gloving titles while studying at Foreign Trade University, before switching to rap full time.", "fun": "Fans nicknamed him 'Chủ tọa' (the Chairman) and 'Rapper triệu views' (the million-views rapper). In January 2026 he topped every Vietnamese artist on Spotify for monthly listeners.", "vid": "KB-_BGJW-pM", "vt": "Low G x tlinh, 'FLVR' full performance at GENfest 2024", "vc": "Low G"}, "mck": {"tag": "The Hanoi rapper who took trap mainstream", "vibe": "Unpredictable on purpose: he often drops new music out of nowhere, with no promo, and lets fans find it themselves.", "off": "Born Nghiêm Vũ Hoàng Long in 1999. Before rap he made indie songs as 'Nger'; his first hit, 'Tình Đắng Như Ly Cà Phê' with Nân, passed 50 million views.", "fun": "He once downloaded production software and chopped up some samples to make his own beats, then decided he should 'just rap and write songs'.", "vid": "mXPrbIEqLU4", "vt": "Va Vào Giai Điệu Này, live at the 99% album listening party, 1900", "vc": "1900 Le Théâtre"}, "thang": {"tag": "Ngọt's frontman, now writing his own chapter", "vibe": "Calm, disciplined and a bit of a philosopher: he meditates, quit smoking and drinking, and writes music every day.", "off": "He grew up on Lò Đúc street in Hanoi and co-founded Ngọt in 2013 with friends from middle school. He has been releasing solo work since 2022, from the EP 'Giấy Trắng' to the album 'Cái Đầu Tiên'.", "fun": "He says he barely uses his phone ('a useful tool, but that's all'). Ngọt's 'Em dạo này' won Song of the Year at the Cống Hiến Awards.", "vid": "9VnhkpcEs74", "vt": "XIN LỖI (new version), Những Thành Phố Mơ Màng Summer Tour 2023 (fan cam)", "vc": "TRẠM."}, "chillies": {"tag": "Saigon indie band that keeps it chill", "vibe": "Sad songs, sunny delivery: singer and songwriter Khang likes to tell heartbreak stories with a light, warm touch, and keeps his jokes between songs short and sweet.", "off": "The band came together at Hard Rock Cafe Saigon in 2018. Khang quit teaching English for music, Phú studied the đàn tam thập lục (Vietnamese hammered dulcimer), and Khang loves to cook. He dreams of opening a small restaurant one day.", "fun": "Khang's first paid gig earned him 75,000 đồng, about three dollars, for two hours of singing. Their very first single was 'Who? (The Tinder Song)'.", "vid": "iEPA5x-KMvQ", "vt": "Tầng Mây Thứ 8, from the 'Trên Những Đám Mây' concert tour", "vc": "Chillies"}, "vstra": {"tag": "Hanoi R&B voice behind 'Ai Ngoài Anh'", "vibe": "Gentle, story-first vocals that never show off: she lets the feeling do the work.", "off": "She grew up in a house of music fans: her dad and brother loved US and UK music, her mum the top-10 charts. She says Cigarettes After Sex makes her want to find someone to slow-dance with.", "fun": "She started out on SoundCloud. 'Ai Ngoài Anh' (December 2025) took off on TikTok in thousands of videos, and she has even had to warn fans about AI remixes faking her voice.", "vid": "HSEW5d4fPRc", "vt": "Ai Ngoài Anh, live at Những Thành Phố Mơ Màng", "vc": "VSTRA"}, "wren-evans": {"tag": "Hanoi's genre-hopping pop shapeshifter", "vibe": "Restless and curious, with three rules for every release: always something new, serious sound and polished visuals.", "off": "He has played classical piano since he was 10, plus guitar, bass and beatbox, and started a school band (SundayBars) before going solo. His grandfather is People's Artist Phan Muôn.", "fun": "He admits he used to be a hardcore gamer who lived at the internet café with friends, until music made him cut back. He also likes to hide other artists' names in his lyrics as shout-outs.", "vid": "zPGjPjVqsek", "vt": "Call Me, live at LAB Stage", "vc": "ZLAB"}, "hieuthuhai": {"tag": "GERDNANG leader and the most famous 'second Hiếu'", "vibe": "Quiet off camera (he says '2 Ngày 1 Đêm' is the most he has ever talked in his life) and coolly confident on stage.", "off": "He studied international business at the University of Economics HCMC. In one podcast he joked that his dream side businesses are his own bottled-water brand and a chicken-rice shop.", "fun": "His stage name means 'Hiếu number two': there were two Hiếus in his class, the other one had better grades, so he named himself the second one out of pride.", "vid": "b9upok2zrcg", "vt": "Live stage, full performance at GENfest 24", "vc": "HIEUTHUHAI"}, "keshi": {"tag": "Houston's own, so this one is a hometown show", "vibe": "Soft lo-fi and R&B with big feelings. He taught himself songwriting, producing and mixing from YouTube tutorials.", "off": "Born in Houston to parents from Vietnam and raised in Sugar Land. He earned a nursing degree at UT Austin and worked two years as an oncology nurse at the Texas Medical Center before music took over.", "fun": "He picked up the guitar because of Drake Bell on 'Drake & Josh', learning on his grandfather's classical guitar with a Vietnamese songbook. 'Keshi' is a childhood nickname from his fiancée's parents.", "vid": "1-iBQDveqtU", "vt": "Soft Spot, live from Vevo Studios", "vc": "keshi"}};
+const ALL=DAYS.flatMap(d=>d.sets.map(s=>({t:s[0],n:s[1],h:!!s[2],img:'img/artists/'+s[3]+'.webp',day:d.name,date:d.date,id:s[3]})));
 $('#frows').innerHTML=DAYS.map(d=>`<div class="frow"><p><i style="background:${d.bg}"></i>${d.date.split(',')[0].toUpperCase()} · ${esc(d.name.toUpperCase())}</p><div class="fgrid">${d.sets.map(s=>{const i=ALL.findIndex(a=>a.n===s[1]);return `<button class="fcard${s[2]?' head':''}" data-i="${i}" aria-label="${esc(s[1])}, ${s[0]}: open frame"><img src="img/artists/${s[3]}.webp" alt="${esc(s[1])} artist frame: ${esc(d.date)}, ${s[0]}, Main Stage, NRG Stadium" loading="lazy" width="900" height="1391"><span><b>${esc(s[1])}</b><time>${s[0]}</time></span></button>`}).join('')}</div></div>`).join('');
 const lb=$('#lb');let cur=0;
-const show=i=>{cur=(i+ALL.length)%ALL.length;const a=ALL[cur];$('#lbImg').src=a.img;$('#lbImg').alt=a.n+' artist frame';$('#lbCap').textContent=a.n+' · '+a.t};
-document.querySelectorAll('.fcard').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}));
+const vidFacade=p=>{const v=$('#lbVid');v.innerHTML=`<button class="play" type="button" aria-label="Play ${esc(p.vt)}"><img src="https://i.ytimg.com/vi/${p.vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span>▶ Play live video</span></button>`;
+  v.querySelector('button').onclick=()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${p.vid}?autoplay=1&rel=0&playsinline=1" title="${esc(p.vt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}};
+const show=i=>{cur=(i+ALL.length)%ALL.length;const a=ALL[cur],p=PROF[a.id]||{};$('#lbImg').src=a.img;$('#lbImg').alt=a.n+' artist frame';$('#lbCap').textContent=a.n+' · '+a.t;
+  $('#lbMeta').textContent=a.date+' · '+a.t+' · Main Stage · '+a.day;$('#lbName').textContent=a.n;$('#lbTag').textContent=p.tag||'';
+  $('#lbVibe').textContent=p.vibe||'';$('#lbOff').textContent=p.off||'';$('#lbFun').textContent=p.fun||'';
+  if(p.vid){vidFacade(p);$('#lbVidCap').innerHTML=`${esc(p.vt)} · ${esc(p.vc)} on YouTube · <a href="https://www.youtube.com/watch?v=${p.vid}" target="_blank" rel="noopener">Open on YouTube ↗</a>`}
+  const box=$('#lb');if(box.scrollTo)box.scrollTo(0,0)};
+const openA=i=>{show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');requestAnimationFrame(()=>lb.scrollTo(0,0))};
+lb.addEventListener('close',()=>{$('#lbVid').innerHTML=''});
+document.querySelectorAll('.fcard').forEach(b=>b.addEventListener('click',()=>openA(+b.dataset.i)));
+document.querySelectorAll('.slotbtn').forEach(b=>b.addEventListener('click',()=>openA(ALL.findIndex(a=>a.n===b.dataset.n))));
 $('#lbPrev').onclick=()=>show(cur-1);$('#lbNext').onclick=()=>show(cur+1);$('#lbX').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
 $('#strip').innerHTML=[...ALL,...ALL].map((a,i)=>`<a href="#lineup" data-i="${i%ALL.length}" ${i>=ALL.length?'aria-hidden="true" tabindex="-1"':''} aria-label="${esc(a.n)}, ${a.day}, ${a.t}"><img src="${a.img}" alt="" loading="lazy" width="900" height="1391"></a>`).join('');
-$('#strip').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();show(+a.dataset.i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+$('#strip').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();openA(+a.dataset.i)});
+
+
+/* LED stage looks */
+const LOOKS=[
+ {id:'lamp',name:'01 · Lamp',title:'Golden hour',desc:'An orange sun sinks behind the Saigon skyline and glows on the river, framed by a striped shop awning, hanging street lamps and bougainvillea on the side panels.'},
+ {id:'river',name:'02 · River',title:'Moonrise',desc:'A full moon rises over the skyline and its reflection, while GÓC and PHỐ hang down the side panels like shop signs.'},
+ {id:'alley',name:'03 · Alley',title:'Neon alley',desc:'Red light frames rush down a tunnel toward the spinning logo, with the six letters glowing in round lamps on both wings.'},
+ {id:'trio',name:'All three',title:'One night, three looks',desc:'Lamp, River and Alley back to back, the way the screens play through a night (24 seconds).'}];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let lookI=0,lPlaying=!RM,stageSeen=false;
+const LV=()=>[$('#lStageV'),$('#lL'),$('#lM'),$('#lR')];
+$('#ltabs').innerHTML=LOOKS.map((l,i)=>`<button role="tab" id="lt-${l.id}" aria-controls="lText" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${l.name}</button>`).join('');
+function setLook(i){lookI=i;const l=LOOKS[i];document.querySelectorAll('#ltabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ $('#lTitle').textContent=l.title;$('#lDesc').textContent=l.desc;$('#lMap').hidden=l.id==='trio';
+ const base='video/led/'+l.id;const [sv,lv,mv,rv]=LV();
+ sv.poster=base+'-stage.jpg';sv.src=base+'-stage.mp4';sv.setAttribute('aria-label',l.title+': LED stage mock-up');
+ if(l.id!=='trio'){lv.poster=base+'-l.jpg';lv.src=base+'-l.mp4';mv.poster=base+'-main.jpg';mv.src=base+'-main.mp4';rv.poster=base+'-r.jpg';rv.src=base+'-r.mp4'}
+ if(stageSeen&&lPlaying)playLooks()}
+function playLooks(){const vs=LV().filter(v=>v.src&&!(v!==LV()[0]&&$('#lMap').hidden));vs.forEach(v=>{v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})});$('#lPause').textContent='Pause'}
+function pauseLooks(){LV().forEach(v=>v.pause());$('#lPause').textContent='Play'}
+$('#ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLook([...b.parentNode.children].indexOf(b))});
+$('#ltabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(lookI+(e.key==='ArrowRight'?1:LOOKS.length-1))%LOOKS.length;setLook(n);$('#ltabs').children[n].focus()});
+$('#lPause').onclick=()=>{lPlaying=!lPlaying;lPlaying?playLooks():pauseLooks()};
+$('#lM').addEventListener('timeupdate',()=>{const t=$('#lM').currentTime;[$('#lL'),$('#lR')].forEach(v=>{if(Math.abs(v.currentTime-t)>.15)v.currentTime=t})});
+setLook(0);
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){stageSeen=true;if(lPlaying)playLooks()}else pauseLooks()})},{threshold:.25}).observe($('#stage'))}else{stageSeen=true}
+if(RM)$('#lPause').textContent='Play';
 
 /* countdown to doors, Apr 10 2027 15:00 Houston (CDT, UTC-5) */
 const T0=Date.UTC(2027,3,10,20,0,0);
